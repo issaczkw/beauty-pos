@@ -2,6 +2,32 @@
 
 First milestone: record a cash sale offline and verify that it survives restarting the program. This prototype uses Python 3 and SQLite and runs locally.
 
+## Quick start
+
+1. Accept the GitHub collaborator invitation, then clone the private repository. In VS Code, open the Command Palette, choose **Git: Clone**, and enter `https://github.com/issaczkw/beauty-pos.git`. Open the cloned folder when prompted.
+2. Open **Terminal → New Terminal** in VS Code. Run `python3 --version` to check that Python 3 is installed. The app uses Python’s standard library and SQLite. On Windows, use `py -3` in place of `python3` in the commands below.
+3. Choose the desktop app or a browser demo.
+
+### Desktop POS
+
+```sh
+python3 -m tkinter
+python3 gui.py --db trial.sqlite3
+```
+
+The first command opens a small Tk test window. Close it before starting the POS. If it fails, install Tkinter for the Python installation you’re using. On first launch with a new database, save the generated **owner** and **staff** passwords shown on screen. Sign in as **owner**, open **Catalog**, and click **Add demo cosmetics** to load sample items. Use the same database filename on later runs to keep your demo stock and sales.
+
+### Browser demos
+
+- **Quick preview.** Run `python3 web_preview.py` and open [localhost:8000](http://localhost:8000). You can also use **Terminal → Run Task → POS: Start localhost preview** in VS Code.
+- **Full designer cosmetics demo.** Run the command below and open [localhost:8001](http://localhost:8001). You can switch between the sample Owner and Staff roles in the demo.
+
+```sh
+python3 -c "from tempfile import TemporaryDirectory; from full_preview import FullServer; d = TemporaryDirectory(); FullServer(('127.0.0.1', 8001), d.name, None).serve_forever()"
+```
+
+Keep the terminal running while using a browser demo. Press **Ctrl+C** to stop it. The full demo starts a fresh sandbox each time. Each person can clone the repo and run their own preview on their computer.
+
 ## Cashier window
 
 Run `python3 gui.py` from this folder using a Python distribution with Tkinter.
