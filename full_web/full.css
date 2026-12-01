@@ -1,0 +1,42 @@
+:root{color-scheme:light;--paper:#f5f3ee;--surface:#fffefa;--ink:#292323;--muted:#6e6662;--line:#ded8d0;--plum:#472e38;--tint:#eee4e7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.5 system-ui,-apple-system,sans-serif}
+[hidden]{display:none!important}
+.shell{width:min(100% - 2rem,72rem);margin-inline:auto}
+.mast{background:var(--plum);color:var(--surface);padding:.7rem 0}
+.bar,.item{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.brand{display:flex;align-items:baseline;gap:.8rem}.brand strong{font:2rem Georgia,serif}.demo{font-size:.875rem;color:#f0e4e9}
+nav{display:flex;gap:.3rem;margin:1.15rem 0;border-bottom:1px solid var(--line)}
+nav button{background:transparent;border:0;border-radius:0;border-bottom:2px solid transparent;padding:.55rem 1rem}
+nav button[aria-pressed=true]{border-color:var(--plum);font-weight:700}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.1;margin:0 0 .9rem}
+h1{font-size:2.6rem}h2{font-size:1.55rem}.bar h2{margin:0}
+.register{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(17rem,1fr);gap:1.2rem;align-items:start}
+label{display:block;font-size:.9rem;margin-bottom:.3rem;color:var(--muted)}
+input,select,button{font:inherit;border:1px solid var(--line);border-radius:.35rem;background:var(--surface);color:inherit;padding:.5rem .7rem}
+button{cursor:pointer}button:hover:not(:disabled){background:var(--tint)}button:disabled{cursor:default;opacity:.48}
+:focus-visible{outline:2px solid var(--plum);outline-offset:2px}
+#search,select{width:100%}.catalog{margin-top:.8rem;border:1px solid var(--line);border-radius:.45rem;background:var(--surface)}
+.item{padding:.72rem .85rem;border-bottom:1px solid var(--line)}.item:last-child{border-bottom:0}
+.item small,.cart #count{display:block;color:var(--muted);font-size:.875rem}.item strong,.subtotal strong{font-variant-numeric:tabular-nums}
+.actions{display:flex;align-items:center;gap:.55rem;white-space:nowrap}
+.cart{position:sticky;top:1rem;background:var(--surface);border:1px solid var(--line);border-radius:.45rem;padding:1rem}
+.cart .item{padding:.6rem 0}.cart form{margin-top:1.05rem}.subtotal{border-top:1px solid var(--line);padding-top:.75rem;margin-top:.9rem}
+.primary{width:100%;background:var(--plum);color:var(--surface);border-color:var(--plum);margin-top:.75rem;font-weight:700}
+.primary:hover:not(:disabled){background:#603e4d}
+dialog{width:min(30rem,calc(100% - 2rem));border:1px solid var(--line);border-radius:.5rem;background:var(--surface);color:var(--ink);padding:1.1rem}
+dialog::backdrop{background:#29232374}pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}
+#status,#record-summary{color:var(--muted)}.empty{padding:.75rem;color:var(--muted);margin:0}
+@media(max-width:680px){.register{grid-template-columns:1fr}.cart{position:static}.item{gap:.4rem}.actions{gap:.3rem}.mast .bar{gap:.4rem}}
+.subhead{font-size:.875rem;color:var(--muted);margin-top:.8rem}.subhead p{margin:0}
+a{color:var(--plum);text-underline-offset:.2em}.mast label{color:#f0e4e9;margin:0}.mast select{color:var(--ink)}
+.section-title{margin-top:1.4rem}.list-scroll{max-height:28rem;overflow:auto}.form-grid,.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin-top:.7rem}
+.form-grid input,#customer{display:block;width:100%;margin-top:.3rem}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.tile{background:var(--surface);border:1px solid var(--line);padding:.8rem;border-radius:.35rem}
+.tile strong{display:block;font:1.55rem Georgia,serif;margin-top:.3rem;color:var(--plum)}.controls{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+#stock-filter,#delete-sku{width:auto;max-width:100%}#change,#edit-error{font-size:.875rem;color:var(--muted);margin:.4rem 0 0}
+#edit-error{color:#8e334a}#status:empty{display:none}
+@media(max-width:680px){nav{flex-wrap:wrap}.subhead{align-items:start}.tiles{grid-template-columns:1fr}.item small{overflow-wrap:anywhere}.item .actions{flex-wrap:wrap;justify-content:end}.list-scroll{max-height:24rem}}
+
+.catalog-controls{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:.75rem;align-items:end}
+.catalog-controls input,.catalog-controls select{display:block;margin-top:.25rem;width:100%}
+@media(max-width:490px){.catalog-controls{grid-template-columns:1fr}}

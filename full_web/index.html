@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>test · Beauty POS Full Sample</title>
+  <link rel="stylesheet" href="/full.css">
+  <script src="/full.js" defer></script>
+</head>
+<body>
+  <header class="mast"><div class="shell bar">
+    <div class="brand"><strong>test</strong><span>Beauty POS</span></div>
+    <div class="actions"><label for="role">Sample role</label><select id="role" disabled>
+      <option value="owner">Owner</option><option value="staff">Staff</option>
+    </select></div>
+  </div></header>
+  <main class="shell">
+    <div class="bar subhead"><p>Full sample store · Changes are private to this browser session</p>
+      <a href="/download" download="beauty-pos-full-sample.zip">Download desktop sample</a></div>
+    <nav aria-label="Register">
+      <button type="button" data-page="checkout" aria-pressed="true">Checkout</button>
+      <button type="button" data-page="catalog-page" data-owner>Catalog</button>
+      <button type="button" data-page="records" data-owner>Records</button>
+      <button type="button" data-page="reports" data-owner>Reports</button>
+      <button type="button" data-page="admin" data-owner>Admin</button>
+    </nav>
+    <p id="status" role="status" aria-live="polite"></p>
+    <section id="checkout">
+      <div class="register">
+        <section>
+          <h1>Checkout</h1>
+          <label for="search">Find a product</label>
+          <input id="search" type="search" placeholder="Name, brand, shade, SKU or demo barcode">
+          <div id="catalog" class="catalog list-scroll"></div>
+          <h2 class="section-title">Recent sales</h2>
+          <div id="recent" class="catalog list-scroll"></div>
+        </section>
+        <section class="cart">
+          <div class="bar"><h2>Current sale</h2><span id="count"></span></div>
+          <div id="cart"></div>
+          <form id="pay">
+            <label for="method">Payment method</label><select id="method"></select>
+            <div class="form-grid">
+              <label>Discount (MMK)<input id="discount" type="number" min="0" step="1"></label>
+              <label id="cash-label">Cash received<input id="cash" type="number" min="0" step="1"></label>
+              <label id="ref-label" hidden>QR reference<input id="reference" maxlength="100"></label>
+            </div>
+            <label>Sample customer name<input id="customer" placeholder="Optional" maxlength="100"></label>
+            <div class="bar subtotal"><span>Amount due</span><strong id="subtotal">0 MMK</strong></div>
+            <p id="change"></p>
+            <button type="submit" class="primary" id="save" disabled>Save demo sale</button>
+          </form>
+        </section>
+      </div>
+    </section>
+    <section id="catalog-page" hidden>
+      <div class="bar"><h1>Beauty catalog</h1><button id="new-product">New product</button></div>
+      <div class="catalog-controls">
+        <label for="catalog-search">Search products
+          <input id="catalog-search" type="search" placeholder="Name, brand, shade, SKU or barcode">
+        </label>
+        <label for="stock-filter">Stock view
+          <select id="stock-filter"><option>All products</option><option>Low stock</option><option>Expiry alerts</option></select>
+        </label>
+      </div>
+      <div id="inventory" class="catalog list-scroll"></div>
+      <h2 class="section-title">Stock adjustments</h2><div id="adjustments" class="catalog list-scroll"></div>
+    </section>
+    <section id="records" hidden>
+      <h1>Sales records</h1>
+      <label for="date">Sale date · Myanmar time</label><input id="date" type="date">
+      <button id="previous-day">Previous day</button><button id="next-day">Next day</button>
+      <p id="record-summary"></p><div id="history" class="catalog"></div>
+    </section>
+    <section id="reports" hidden>
+      <div class="bar"><h1>Reports</h1><a href="/api/sales.csv" download="sales.csv">Export sales CSV</a></div>
+      <div id="totals" class="tiles"></div>
+      <h2 class="section-title">Best sellers · Last 30 days</h2><div id="best" class="catalog"></div>
+    </section>
+    <section id="admin" hidden>
+      <h1>Test shop admin</h1>
+      <p>Resets apply to this sample session.</p>
+      <div class="cart">
+        <label for="delete-sku">Choose a stock item</label><select id="delete-sku"></select>
+        <div class="controls">
+          <button id="delete-one">Delete selected stock item</button><button id="delete-all">Delete all stock</button>
+          <button id="zero">Zero all stock</button><button id="clear-sales">Clear sales and reports</button>
+          <button id="factory">Factory reset</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <dialog id="receipt"><div class="bar"><h2>Sale receipt</h2><form method="dialog"><button>Close</button></form></div>
+    <pre id="receipt-body"></pre></dialog>
+  <dialog id="edit">
+    <form id="edit-form">
+      <div class="bar"><h2 id="edit-title"></h2><button type="button" id="close-edit">Close</button></div>
+      <div id="edit-fields" class="form-grid"></div>
+      <p id="edit-error" role="alert"></p><button class="primary" id="edit-save">Save</button>
+    </form>
+  </dialog>
+</body>
+</html>
