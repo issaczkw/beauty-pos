@@ -1,0 +1,38 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "POS: Start localhost preview",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "web_preview.py"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "POS: Start shared Wi-Fi preview",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "web_preview.py",
+        "--lan",
+        "${input:macIp}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "macIp",
+      "type": "promptString",
+      "description": "Mac's private Wi-Fi IPv4 address (run ipconfig getifaddr en0 in Terminal)"
+    }
+  ]
+}
